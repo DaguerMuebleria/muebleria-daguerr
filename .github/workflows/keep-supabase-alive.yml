@@ -2,21 +2,20 @@ name: Keep Supabase Active
 
 on:
   schedule:
-    # Corre cada 4 días a las 09:00 UTC
     - cron: '0 9 */4 * *'
-  workflow_dispatch: # Permite probarlo manualmente desde la pestaña Actions
+  workflow_dispatch:
 
 jobs:
   ping-supabase:
     runs-on: ubuntu-latest
     steps:
-      - name: Ping Supabase REST API
+      - name: Query productos table to keep project awake
         env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          SUPABASE_URL: "https://sbuwwydygabgweegvzoi.supabase.co"
+          SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNidXd3eWR5Z2FiZ3dlZWd2em9pIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU3ODgxOTksImV4cCI6MjEwMTM2NDE5OX0.D3iSUhyNx4CpB5xTqsfn4R5CFvyghpfzVvi_CxdnXPI"
         run: |
           curl -sS -f \
             -H "apikey: $SUPABASE_ANON_KEY" \
             -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
-            "$SUPABASE_URL/rest/v1/" > /dev/null
-          echo "Ping enviado correctamente a Supabase"
+            "$SUPABASE_URL/rest/v1/productos?select=id&limit=1" > /dev/null
+          echo "Ping a Supabase (tabla productos) ejecutado correctamente"
