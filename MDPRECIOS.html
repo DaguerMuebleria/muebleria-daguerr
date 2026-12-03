@@ -2,6 +2,7 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
+    <meta name="robots" content="noindex,nofollow" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
@@ -1865,6 +1866,94 @@
           width: 100%;
         }
       }
+
+      /* ===== Ajustes: look profesional, responsive y WhatsApp ===== */
+      body.modo-oscuro .header-contenedor { background: rgba(18, 16, 14, 0.94); }
+      header { padding: 10px 24px 2px; }
+      .logo-header .brand-script { font-size: clamp(2.2rem, 4vw, 3.1rem); }
+      .buscador-contenedor { padding: 6px 24px 8px; }
+      .buscador-caja { max-width: 640px; }
+      .filtros { padding: 4px 24px 12px; gap: 8px; }
+      .btn-filtro { padding: 8px 16px; font-size: 0.85rem; }
+      .btn-filtro:hover, .btn-filtro.activo { transform: none; }
+      @media (max-width: 900px) {
+        .filtros, .submenu-linea-blanca { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-left: 16px; padding-right: 16px; }
+        .filtros::-webkit-scrollbar, .submenu-linea-blanca::-webkit-scrollbar { display: none; }
+        .btn-filtro, .btn-subfiltro { flex: 0 0 auto; white-space: nowrap; }
+        .logo-header .brand-script { font-size: 2rem; }
+        .logo-header .brand-sub { font-size: 0.6rem; letter-spacing: 3px; }
+      }
+
+      @keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
+      .contenedor-catalogo { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; padding: 16px 24px 48px; }
+      .tarjeta-mueble { border-radius: 14px; box-shadow: none; animation: aparecer 0.3s ease both; }
+      .tarjeta-mueble:hover { transform: none; box-shadow: var(--sombra-suave); border-color: var(--oro-suave); }
+      .tarjeta-mueble:hover .imagen-mueble { transform: none; }
+      .contenedor-imagen-tarjeta { height: auto; aspect-ratio: 4 / 3; }
+      .imagen-mueble { height: 100%; }
+      .info-mueble { padding: 14px 16px 16px; }
+      .info-mueble h3 { font-size: 1rem; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .info-mueble p { font-size: 0.85rem; line-height: 1.5; margin-bottom: 12px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .precio-tarjeta { flex-wrap: wrap; gap: 2px 10px; padding: 10px 12px; margin-bottom: 12px; }
+      .precio-tarjeta-valor { font-size: clamp(1.05rem, 0.6rem + 1.4vw, 1.35rem); line-height: 1.15; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+      .precio-tarjeta.precio-tarjeta-consultar .precio-tarjeta-valor { font-size: 0.95rem; }
+      .card-acciones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .card-acciones button { width: 100%; padding: 10px 8px; font-size: 0.85rem; font-family: inherit; font-weight: 600; border-radius: 10px; cursor: pointer; }
+      .card-acciones .btn-precios { box-shadow: none; }
+      .btn-cotizar { border: 1px solid var(--terracota); background: transparent; color: var(--terracota); transition: background-color 0.2s, color 0.2s; }
+      .btn-cotizar:hover, .btn-cotizar.en-cotizacion { background: var(--terracota); color: #fff; }
+      @media (max-width: 480px) {
+        .contenedor-catalogo { gap: 10px; padding: 12px 10px 24px; }
+        .info-mueble { padding: 10px 10px 12px; }
+        .info-mueble p { display: none; }
+        .precio-tarjeta { flex-direction: column; align-items: flex-start; gap: 0; padding: 8px 10px; }
+        .precio-tarjeta.precio-tarjeta-consultar { align-items: center; }
+        .card-acciones { grid-template-columns: 1fr; }
+      }
+
+      @media (min-width: 900px) {
+        .modal-contenido:not(.modal-carrito):not(.modal-wsp) { max-width: 1040px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); overflow: hidden; max-height: 90vh; }
+        .modal-contenido:not(.modal-carrito):not(.modal-wsp) .carrusel-contenedor { height: 100%; min-height: 440px; }
+        .modal-contenido:not(.modal-carrito):not(.modal-wsp) .cuerpo-modal { overflow-y: auto; max-height: 90vh; }
+      }
+
+      .seccion-precios-modal { container-type: inline-size; }
+      .grid-precios { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .plan-card { min-width: 0; padding: 12px 8px; }
+      .plan-card.plan-contado { grid-column: 1 / -1; }
+      .plan-card .plan-header { font-size: 0.7rem; line-height: 1.25; overflow-wrap: anywhere; }
+      .plan-card .plan-precio-principal { font-size: clamp(0.95rem, 5.4cqw, 1.3rem); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+      .plan-card.plan-contado .plan-precio-principal { font-size: clamp(1.3rem, 8cqw, 1.8rem); }
+      .plan-card .plan-enganche span { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+      @container (min-width: 620px) {
+        .grid-precios { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+        .plan-card.plan-contado { grid-column: auto; }
+        .plan-card .plan-precio-principal, .plan-card.plan-contado .plan-precio-principal { font-size: clamp(0.95rem, 2.6cqw, 1.15rem); }
+      }
+
+      @media (min-width: 900px) {
+        .btn-carrito-flotante { width: auto; height: 52px; padding: 0 22px 0 18px; border-radius: 26px; gap: 8px; }
+        .btn-carrito-flotante::after { content: "Cotización"; font-weight: 700; font-size: 0.9rem; }
+      }
+
+      .modal-wsp { max-width: 560px; }
+      .wsp-campos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 10px; }
+      .modal-wsp label { display: flex; flex-direction: column; gap: 6px; font-size: 0.8rem; font-weight: 600; color: var(--tinta-suave); }
+      .modal-wsp input, .modal-wsp textarea { width: 100%; font: inherit; font-size: 1rem; font-weight: 400; color: var(--tinta); background: var(--crema); border: 1px solid var(--linea); border-radius: 10px; padding: 11px 12px; }
+      .modal-wsp textarea { min-height: 190px; resize: vertical; line-height: 1.5; }
+      .modal-wsp input:focus, .modal-wsp textarea:focus { outline: none; border-color: var(--terracota); box-shadow: 0 0 0 3px rgba(194, 41, 10, 0.12); }
+      .wsp-aviso { font-size: 0.8rem; color: var(--tinta-tenue); margin: 0 0 12px; }
+      .wsp-aviso.error { color: #c5221f; }
+      .wsp-acciones { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+      .wsp-acciones .btn-enviar-wsp { flex: 2 1 200px; min-height: 46px; text-decoration: none; }
+      .btn-enviar-wsp.deshabilitado { opacity: 0.45; pointer-events: none; }
+      .btn-copiar { flex: 1 1 120px; min-height: 46px; border-radius: 12px; border: 1px solid var(--linea); background: transparent; color: var(--tinta); font: inherit; font-weight: 600; cursor: pointer; }
+      .btn-copiar:hover { border-color: var(--terracota); color: var(--terracota); }
+      .wsp-app { display: none; margin-top: 12px; font-size: 0.8rem; color: var(--tinta-suave); text-align: center; }
+      @media (hover: hover) and (pointer: fine) { .wsp-app { display: block; } }
+      @media (max-width: 480px) { .wsp-campos { grid-template-columns: 1fr; } }
+      #toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); background: var(--tinta); color: var(--crema); padding: 10px 18px; border-radius: 999px; font-size: 0.88rem; opacity: 0; pointer-events: none; transition: opacity 0.25s, transform 0.25s; z-index: 20000; max-width: 90vw; text-align: center; }
+      #toast.visible { opacity: 1; transform: translate(-50%, 0); }
     </style>
   </head>
   <body>
@@ -2287,6 +2376,34 @@
       </div>
     </div>
 
+    <div class="modal-detalle" id="modal-wsp" onclick="if (event.target === this) cerrarWsp()">
+      <div class="modal-contenido modal-wsp" role="dialog" aria-modal="true" aria-labelledby="wsp-titulo">
+        <button class="btn-cerrar" onclick="cerrarWsp()" aria-label="Cerrar">&times;</button>
+        <div class="cuerpo-modal">
+          <h2 id="wsp-titulo">Enviar por WhatsApp</h2>
+          <p class="descripcion" id="wsp-resumen"></p>
+          <div class="wsp-campos">
+            <label>Cliente (opcional)
+              <input type="text" id="wsp-nombre" autocomplete="off" placeholder="Nombre del cliente" />
+            </label>
+            <label>WhatsApp del cliente
+              <input type="tel" id="wsp-tel" inputmode="tel" autocomplete="off" placeholder="866 123 4567" />
+            </label>
+          </div>
+          <p class="wsp-aviso" id="wsp-aviso"></p>
+          <label>Mensaje
+            <textarea id="wsp-mensaje"></textarea>
+          </label>
+          <div class="wsp-acciones">
+            <a id="wsp-enlace" class="btn-enviar-wsp" target="_blank" rel="noopener noreferrer" href="#">Abrir WhatsApp</a>
+            <button type="button" class="btn-copiar" onclick="copiarMensajeWsp()">Copiar mensaje</button>
+          </div>
+          <a id="wsp-app" class="wsp-app" href="#">¿Usas la app de WhatsApp para escritorio? Ábrela aquí</a>
+        </div>
+      </div>
+    </div>
+    <div id="toast" role="status" aria-live="polite"></div>
+
     <div id="area-impresion-cotizacion">
       <div class="hoja-cotizacion" id="hojaCotizacion">
         <!-- El contenido se genera dinámicamente con JavaScript -->
@@ -2357,192 +2474,143 @@
       let terminoBusqueda = "";
       let carrito = [];
 
-      function limpiarMensajeWhatsApp(mensaje) {
-        mensaje = mensaje.replace(/\*/g, "");
-        mensaje = mensaje.replace(/_/g, "");
-        mensaje = mensaje.replace(/`/g, "");
-        mensaje = mensaje.replace(/\|/g, "");
-        mensaje = mensaje.replace(/\[/g, "");
-        mensaje = mensaje.replace(/\]/g, "");
-        mensaje = mensaje.replace(/\{/g, "");
-        mensaje = mensaje.replace(/\}/g, "");
-        mensaje = mensaje.replace(/https?:\/\/[^\s]+/g, "");
-        mensaje = mensaje.replace(/\n{3,}/g, "\n\n");
-        mensaje = mensaje.trim();
-        return mensaje;
+      const esMovil = () => /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent);
+      let wspItems = [];
+
+      function mostrarToast(texto) {
+        const el = document.getElementById("toast");
+        el.textContent = texto;
+        el.classList.add("visible");
+        clearTimeout(mostrarToast.t);
+        mostrarToast.t = setTimeout(() => el.classList.remove("visible"), 2600);
       }
 
-      function abrirWhatsApp(numero, mensaje) {
-        let num = numero.replace(/\D/g, "");
-        if (num.length === 10) {
-          num = "52" + num;
+      function numeroWsp(texto) {
+        let d = (texto || "").replace(/\D/g, "");
+        if (d.startsWith("00")) d = d.slice(2);
+        if (d.length === 10) return "52" + d;
+        if (d.length === 13 && d.startsWith("521")) return "52" + d.slice(3);
+        return d.length >= 11 && d.length <= 15 ? d : null;
+      }
+
+      function precioWsp(v) {
+        const n = typeof v === "number" ? v : parseFloat(String(v == null ? "" : v).replace(/[^0-9.]/g, ""));
+        return isFinite(n) && n > 0
+          ? "$" + n.toLocaleString("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+          : "Consultar";
+      }
+
+      function construirMensajeWsp() {
+        const nombre = document.getElementById("wsp-nombre").value.trim();
+        const fecha = new Date().toLocaleDateString("es-MX", { day: "2-digit", month: "long", year: "numeric" });
+        const uno = wspItems.length === 1;
+        let m = "*Mueblería Daguerr* - Cotización\n";
+        if (nombre) m += "Cliente: " + nombre + "\n";
+        m += "Fecha: " + fecha + "\n\n";
+        wspItems.forEach((p, i) => {
+          m += "*" + (uno ? "" : i + 1 + ". ") + (p.titulo || "Sin título") + "*\n";
+          if (uno && p.descripcion) m += String(p.descripcion).trim() + "\n";
+          m += "Contado: " + precioWsp(p.precio_contado) + "\n";
+          [[2, "pago_mes_2", "enganche_2"], [3, "pago_mes_3", "enganche_3"], [6, "pago_mes_6", "enganche_6"]].forEach(([meses, pago, eng]) => {
+            if (p[pago]) m += meses + " meses: " + precioWsp(p[pago]) + " al mes" + (p[eng] ? " (enganche " + precioWsp(p[eng]) + ")" : "") + "\n";
+          });
+          if (p.pago_tarjeta_12) m += "12 meses con tarjeta de crédito: " + precioWsp(p.pago_tarjeta_12) + " al mes\n";
+          m += "\n";
+        });
+        return m + "Precios sujetos a cambio sin previo aviso. Cotización válida por 15 días.\n¡Gracias por su preferencia!\nwww.muebleriadaguerr.com";
+      }
+
+      function actualizarEnlaceWsp() {
+        const tel = document.getElementById("wsp-tel").value.trim();
+        const num = numeroWsp(tel);
+        const aviso = document.getElementById("wsp-aviso");
+        const a = document.getElementById("wsp-enlace");
+        const app = document.getElementById("wsp-app");
+        const texto = document.getElementById("wsp-mensaje").value.trim();
+        if (tel && !num) {
+          aviso.textContent = "Número no válido. Escribe 10 dígitos (lada + número).";
+          aviso.classList.add("error");
+          a.classList.add("deshabilitado");
+          a.removeAttribute("href");
+          app.removeAttribute("href");
+          return;
         }
-        if (num.length < 10) {
-          alert(
-            "❌ El número debe tener al menos 10 dígitos. Ejemplo: 521234567890",
-          );
-          return false;
-        }
-        mensaje = limpiarMensajeWhatsApp(mensaje);
-        const url = `https://wa.me/${num}?text=${encodeURIComponent(mensaje)}`;
+        aviso.classList.remove("error");
+        a.classList.remove("deshabilitado");
+        const largo = encodeURIComponent(texto).length > 6000;
+        aviso.textContent = largo
+          ? "El mensaje es muy largo para el enlace: se abrirá el chat y el texto se copiará para que lo pegues."
+          : num ? "Se enviará al +" + num + "." : "Sin número, WhatsApp te deja elegir el chat.";
+        a.dataset.largo = largo ? "1" : "";
+        const q = largo ? "" : "text=" + encodeURIComponent(texto);
+        a.href = esMovil()
+          ? "https://wa.me/" + (num || "") + (q ? "?" + q : "")
+          : "https://web.whatsapp.com/send?" + (num ? "phone=" + num + "&" : "") + q;
+        app.href = "whatsapp://send?" + (num ? "phone=" + num + "&" : "") + q;
+      }
+
+      async function copiarMensajeWsp() {
+        const ta = document.getElementById("wsp-mensaje");
         try {
-          const ventana = window.open(url, "_blank");
-          if (
-            !ventana ||
-            ventana.closed ||
-            typeof ventana.closed === "undefined"
-          ) {
-            const enlace = document.createElement("a");
-            enlace.href = url;
-            enlace.target = "_blank";
-            enlace.rel = "noopener noreferrer";
-            enlace.style.display = "none";
-            document.body.appendChild(enlace);
-            enlace.click();
-            document.body.removeChild(enlace);
-          }
-          return true;
+          await navigator.clipboard.writeText(ta.value);
         } catch (e) {
-          alert(
-            "❌ No se pudo abrir WhatsApp automáticamente.\n\n" +
-              "Por favor, copia este enlace y pégalo en tu navegador:\n\n" +
-              url,
-          );
-          return false;
+          ta.select();
+          document.execCommand("copy");
         }
+        mostrarToast("Mensaje copiado");
       }
 
-      function formatearPrecioWhatsApp(valor) {
-        if (
-          valor === null ||
-          valor === undefined ||
-          valor === "" ||
-          valor === 0
-        )
-          return "Consultar";
-        if (typeof valor === "number") {
-          return (
-            "$" +
-            valor.toLocaleString("es-MX", {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2,
-            })
-          );
-        }
-        return valor;
+      function abrirDialogoWsp(items) {
+        wspItems = items.slice();
+        document.getElementById("wsp-nombre").value = "";
+        document.getElementById("wsp-tel").value = "";
+        document.getElementById("wsp-resumen").textContent =
+          items.length === 1 ? items[0].titulo || "1 artículo" : items.length + " artículos en la cotización";
+        document.getElementById("wsp-mensaje").value = construirMensajeWsp();
+        actualizarEnlaceWsp();
+        document.getElementById("modal-wsp").classList.add("activo");
+        document.body.style.overflow = "hidden";
+        setTimeout(() => document.getElementById("wsp-tel").focus(), 60);
+      }
+
+      function cerrarWsp() {
+        document.getElementById("modal-wsp").classList.remove("activo");
+        if (!document.querySelector(".modal-detalle.activo")) document.body.style.overflow = "";
       }
 
       function enviarWhatsAppProducto() {
-        if (!productoActual) {
-          alert("No hay producto seleccionado.");
-          return;
-        }
-        const telefono = prompt(
-          "📱 Ingresa el número de WhatsApp del cliente:\n\nEjemplo: 521234567890 (México)",
-          "521234567890",
-        );
-        if (!telefono) return;
-        let mensaje = "Mueblería Daguerr - Cotización\n\n";
-        mensaje +=
-          "Articulo: " + (productoActual.titulo || "Sin título") + "\n\n";
-        if (productoActual.descripcion) {
-          mensaje += "Caracteristicas:\n" + productoActual.descripcion + "\n\n";
-        }
-        mensaje += "Precios y Planes:\n";
-        mensaje +=
-          "Contado: " +
-          formatearPrecioWhatsApp(productoActual.precio_contado) +
-          "\n";
-        if (productoActual.pago_mes_2) {
-          mensaje +=
-            "2 Meses: " +
-            formatearPrecioWhatsApp(productoActual.pago_mes_2) +
-            " /mes (Enganche: " +
-            formatearPrecioWhatsApp(productoActual.enganche_2) +
-            ")\n";
-        }
-        if (productoActual.pago_mes_3) {
-          mensaje +=
-            "3 Meses: " +
-            formatearPrecioWhatsApp(productoActual.pago_mes_3) +
-            " /mes (Enganche: " +
-            formatearPrecioWhatsApp(productoActual.enganche_3) +
-            ")\n";
-        }
-        if (productoActual.pago_mes_6) {
-          mensaje +=
-            "6 Meses: " +
-            formatearPrecioWhatsApp(productoActual.pago_mes_6) +
-            " /mes (Enganche: " +
-            formatearPrecioWhatsApp(productoActual.enganche_6) +
-            ")\n";
-        }
-        if (productoActual.pago_tarjeta_12) {
-          mensaje +=
-            "12 Meses (Tarjetas de Crédito): " +
-            formatearPrecioWhatsApp(productoActual.pago_tarjeta_12) +
-            "\n";
-        }
-        mensaje += "\nGracias por su preferencia! Mueblería Daguerr.";
-        mensaje +=
-          "\nVisite nuestro catálogo completo en: www.muebleriadaguerr.com";
-        abrirWhatsApp(telefono, mensaje);
+        if (!productoActual) return mostrarToast("No hay producto seleccionado.");
+        abrirDialogoWsp([productoActual]);
       }
 
       function enviarWhatsAppCarrito() {
-        if (carrito.length === 0) {
-          alert("🛒 El carrito está vacío. Agrega artículos primero.");
-          return;
-        }
-        const telefono = prompt(
-          "📱 Ingresa el número de WhatsApp del cliente:\n\nEjemplo: 521234567890 (México)",
-          "521234567890",
-        );
-        if (!telefono) return;
-        let mensaje =
-          "Mueblería Daguerr - Cotización de Múltiples Artículos\n\n";
-        mensaje += "Artículos seleccionados:\n\n";
-        carrito.forEach((p, index) => {
-          mensaje += index + 1 + ". " + (p.titulo || "Sin título") + "\n";
-          mensaje +=
-            "   Contado: " + formatearPrecioWhatsApp(p.precio_contado) + "\n";
-          if (p.pago_mes_2) {
-            mensaje +=
-              "   2 Meses: " +
-              formatearPrecioWhatsApp(p.pago_mes_2) +
-              "/mes (Enganche: " +
-              formatearPrecioWhatsApp(p.enganche_2) +
-              ")\n";
-          }
-          if (p.pago_mes_3) {
-            mensaje +=
-              "   3 Meses: " +
-              formatearPrecioWhatsApp(p.pago_mes_3) +
-              "/mes (Enganche: " +
-              formatearPrecioWhatsApp(p.enganche_3) +
-              ")\n";
-          }
-          if (p.pago_mes_6) {
-            mensaje +=
-              "   6 Meses: " +
-              formatearPrecioWhatsApp(p.pago_mes_6) +
-              "/mes (Enganche: " +
-              formatearPrecioWhatsApp(p.enganche_6) +
-              ")\n";
-          }
-          if (p.pago_tarjeta_12) {
-            mensaje +=
-              "   12 Meses (Tarjetas de Crédito): " +
-              formatearPrecioWhatsApp(p.pago_tarjeta_12) +
-              "\n";
-          }
-          mensaje += "\n";
-        });
-        mensaje += "Gracias por su preferencia! Mueblería Daguerr.";
-        mensaje +=
-          "\nVisite nuestro catálogo completo en: www.muebleriadaguerr.com";
-        abrirWhatsApp(telefono, mensaje);
+        if (carrito.length === 0) return mostrarToast("La cotización está vacía. Agrega artículos primero.");
+        abrirDialogoWsp(carrito);
       }
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && document.getElementById("modal-wsp").classList.contains("activo")) {
+          cerrarWsp();
+          e.stopImmediatePropagation();
+        }
+      }, true);
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const a = document.getElementById("wsp-enlace");
+        const ic = document.querySelector(".carrito-acciones .btn-enviar-wsp svg");
+        if (ic) a.insertAdjacentHTML("afterbegin", ic.outerHTML);
+        document.getElementById("wsp-tel").addEventListener("input", actualizarEnlaceWsp);
+        document.getElementById("wsp-mensaje").addEventListener("input", actualizarEnlaceWsp);
+        document.getElementById("wsp-nombre").addEventListener("input", () => {
+          document.getElementById("wsp-mensaje").value = construirMensajeWsp();
+          actualizarEnlaceWsp();
+        });
+        a.addEventListener("click", (e) => {
+          if (a.classList.contains("deshabilitado")) return e.preventDefault();
+          actualizarEnlaceWsp();
+          if (a.dataset.largo) copiarMensajeWsp();
+        });
+      });
 
       async function inicializarProductos() {
         try {
@@ -2638,18 +2706,19 @@
           tarjeta.innerHTML = `
           <div class="contenedor-imagen-tarjeta">
             ${badgeFotosHTML}
-            <img src="${imgSrc}" alt="${item.titulo || "Mueble"}" class="imagen-mueble" loading="lazy">
+            <img src="${imgSrc}" alt="${escaparHtml(item.titulo || "Mueble")}" class="imagen-mueble" loading="lazy">
           </div>
           <div class="info-mueble">
             <div class="contenedor-badges">${obtenerBadgesHTML(item.estado)}</div>
-            <h3>${item.titulo || ""}</h3>
-            <p>${item.descripcion || ""}</p>
+            <h3>${escaparHtml(item.titulo)}</h3>
+            <p>${escaparHtml(item.descripcion)}</p>
             ${precioHTML}
-            <button class="btn-precios" onclick="event.stopPropagation(); abrirModal(${item.id})">Ver todos los planes</button>
+            <div class="card-acciones"><button class="btn-precios" onclick="event.stopPropagation(); abrirModal(${item.id})">Ver planes</button><button class="btn-cotizar" data-id="${item.id}" onclick="event.stopPropagation(); cotizarRapido(${item.id})">+ Cotizar</button></div>
           </div>
         `;
           catalogo.appendChild(tarjeta);
         });
+        refrescarBotonesCotizar();
       }
 
       function filtrarCategoria(cat, btn) {
@@ -2837,39 +2906,39 @@
         document.body.style.overflow = "";
       }
 
+      function agregarProductoAlCarrito(p) {
+        if (carrito.some((x) => x.id == p.id)) return false;
+        carrito.push({ ...p });
+        actualizarContadorCarrito();
+        return true;
+      }
+
       function agregarACarrito() {
         if (!productoActual) return;
-        const yaExiste = carrito.some((p) => p.id == productoActual.id);
-        if (yaExiste) {
-          alert("Este artículo ya está en el carrito.");
-          return;
-        }
-        carrito.push({
-          id: productoActual.id,
-          titulo: productoActual.titulo,
-          precio_contado: productoActual.precio_contado,
-          enganche_2: productoActual.enganche_2,
-          pago_mes_2: productoActual.pago_mes_2,
-          enganche_3: productoActual.enganche_3,
-          pago_mes_3: productoActual.pago_mes_3,
-          enganche_6: productoActual.enganche_6,
-          pago_mes_6: productoActual.pago_mes_6,
-          pago_tarjeta_12: productoActual.pago_tarjeta_12,
+        mostrarToast(agregarProductoAlCarrito(productoActual) ? "Agregado a la cotización" : "Este artículo ya está en la cotización");
+      }
+
+      function cotizarRapido(id) {
+        const p = productos.find((x) => x.id == id);
+        if (!p) return;
+        mostrarToast(agregarProductoAlCarrito(p) ? "Agregado a la cotización" : "Ya está en la cotización");
+      }
+
+      function refrescarBotonesCotizar() {
+        document.querySelectorAll(".btn-cotizar").forEach((b) => {
+          const en = carrito.some((p) => p.id == b.dataset.id);
+          b.classList.toggle("en-cotizacion", en);
+          b.textContent = en ? "✓ En cotización" : "+ Cotizar";
         });
-        actualizarContadorCarrito();
-        const btn = document.querySelector(".btn-agregar-carrito");
-        const textoOriginal = btn.innerHTML;
-        btn.innerHTML = "✓ Agregado al carrito";
-        setTimeout(() => {
-          btn.innerHTML = textoOriginal;
-        }, 1500);
       }
 
       function actualizarContadorCarrito() {
         const contador = document.getElementById("carritoContador");
-        if (!contador) return;
-        contador.innerText = carrito.length;
-        contador.classList.toggle("visible", carrito.length > 0);
+        if (contador) {
+          contador.innerText = carrito.length;
+          contador.classList.toggle("visible", carrito.length > 0);
+        }
+        refrescarBotonesCotizar();
       }
 
       function abrirCarrito() {
