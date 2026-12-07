@@ -4,260 +4,81 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Aviso de Privacidad - Mueblería Daguerr</title>
-  <link rel="icon" type="image/png" href="assets/img/favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    /* Tokens consistentes con catalogo.css */
-    :root {
-      --terracota: #c2290a;
-      --terracota-profundo: #8a1c06;
-      --terracota-claro: #e0602f;
-      --terracota-suave: #fdece7;
-      --oro: #b8874a;
-      --oro-suave: #f4e8d8;
-      --crema: #faf6f1;
-      --crema-tarjeta: #ffffff;
-      --crema-suave: #f3ece3;
-      --tinta: #241b16;
-      --tinta-suave: #6b5c51;
-      --tinta-tenue: #96887d;
-      --blanco: #ffffff;
-      --linea: rgba(36, 27, 22, 0.08);
-      --linea-fuerte: rgba(36, 27, 22, 0.14);
-      --sombra-suave: 0 8px 24px rgba(36, 27, 22, 0.06);
-      --sombra-media: 0 16px 40px rgba(36, 27, 22, 0.1);
-      --radius-md: 14px;
-      --radius-lg: 20px;
-      --fuente-logo-script: 'Edwardian Script Local', 'Edwardian Script ITC', cursive;
-      --fuente-logo-sub: 'Montserrat', sans-serif;
-      --fuente-cuerpo: 'Poppins', sans-serif;
-      --curva: cubic-bezier(0.22, 1, 0.36, 1);
-      --max-ancho: 1280px;
-      --ancho-contenido: 720px;
-    }
-
-    @font-face {
-      font-family: 'Edwardian Script Local';
-      src: url('assets/fonts/ITCEDSCR.TTF') format('truetype');
-      font-weight: normal;
-      font-style: normal;
-      font-display: swap;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
-    }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
-      font-family: var(--fuente-cuerpo);
-      background-color: var(--crema);
-      color: var(--tinta);
-      line-height: 1.7;
-      padding: 48px 20px 80px;
-      -webkit-font-smoothing: antialiased;
-      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f7f7f7;
+      color: #1f2937;
+      line-height: 1.65;
+      padding: 32px 16px;
     }
-
     .contenedor {
-      max-width: var(--ancho-contenido);
+      max-width: 820px;
       margin: 0 auto;
-      background: var(--crema-tarjeta);
-      border-radius: var(--radius-lg);
-      padding: 48px 40px;
-      box-shadow: var(--sombra-media);
-      border: 1px solid var(--linea);
-      animation: fadeInUp 0.6s var(--curva);
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 36px 28px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
     }
-
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(24px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
     .volver {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 32px;
-      color: var(--tinta);
+      display: inline-block;
+      margin-bottom: 20px;
+      color: #111827;
       text-decoration: none;
       font-weight: 600;
       font-size: 0.95rem;
-      transition: color 0.2s var(--curva), gap 0.2s var(--curva);
     }
-
-    .volver:hover {
-      color: var(--terracota);
-      gap: 12px;
-    }
-
-    .volver::before { content: "←"; font-size: 1.1em; }
-
-    .header-privacidad {
-      text-align: center;
-      margin-bottom: 40px;
-      padding-bottom: 32px;
-      border-bottom: 1px solid var(--linea);
-      position: relative;
-    }
-
-    .header-privacidad::after {
-      content: "";
-      position: absolute;
-      bottom: -1px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100px;
-      height: 2px;
-      background: linear-gradient(90deg, var(--terracota-profundo), var(--terracota) 45%, var(--oro));
-    }
-
-    .logo-privacidad {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin-bottom: 24px;
-    }
-
-    .logo-privacidad .brand-script {
-      font-family: var(--fuente-logo-script);
-      font-size: clamp(3rem, 8vw, 4.5rem);
-      line-height: 0.82;
-      color: var(--terracota);
-      letter-spacing: -0.02em;
-    }
-
-    .logo-privacidad .brand-sub {
-      font-family: var(--fuente-logo-sub);
-      font-size: 0.75rem;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      font-weight: 800;
-      color: var(--tinta-suave);
-      margin-top: 4px;
-    }
-
+    .volver:hover { text-decoration: underline; }
     h1 {
-      font-size: clamp(1.75rem, 4vw, 2.25rem);
-      font-weight: 600;
-      color: var(--tinta);
-      margin-bottom: 12px;
-      letter-spacing: -0.02em;
+      font-size: 1.75rem;
+      margin-bottom: 8px;
+      color: #111827;
     }
-
     .actualizacion {
       font-size: 0.875rem;
-      color: var(--tinta-tenue);
-      font-weight: 500;
+      color: #6b7280;
+      margin-bottom: 24px;
     }
-
     h2 {
-      font-size: 1.2rem;
-      font-weight: 600;
-      margin-top: 40px;
-      margin-bottom: 16px;
-      color: var(--tinta);
-      padding-left: 16px;
-      border-left: 3px solid var(--terracota);
-      letter-spacing: -0.01em;
+      font-size: 1.15rem;
+      margin-top: 24px;
+      margin-bottom: 8px;
+      color: #111827;
     }
-
-    h2:first-of-type { margin-top: 0; }
-
-    p { margin-bottom: 16px; color: var(--tinta-suave); font-size: 1rem; }
-
-    p strong { color: var(--tinta); }
-
-    ul {
-      margin: 12px 0 24px 24px;
-      color: var(--tinta-suave);
-    }
-
-    li {
-      margin-bottom: 10px;
-      line-height: 1.7;
-      position: relative;
-      padding-left: 8px;
-    }
-
-    li::marker { color: var(--oro); font-size: 1.1em; }
-
+    p { margin-bottom: 12px; color: #374151; }
+    ul { margin: 8px 0 16px 22px; color: #374151; }
+    li { margin-bottom: 6px; }
     .contacto-box {
-      background-color: var(--crema-suave);
-      border: 1px solid var(--linea);
-      border-radius: var(--radius-md);
-      padding: 24px;
-      margin: 24px 0 32px;
+      background-color: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 16px;
+      margin: 14px 0 18px;
     }
-
-    .contacto-box p { margin-bottom: 12px; font-size: 0.95rem; }
-
+    .contacto-box p { margin-bottom: 6px; }
     .contacto-box p:last-child { margin-bottom: 0; }
-
-    .contacto-box strong { color: var(--tinta); min-width: 140px; display: inline-block; }
-
-    .contacto-box a {
-      color: var(--terracota);
-      text-decoration: none;
-      font-weight: 600;
-      transition: color 0.2s var(--curva);
-    }
-
-    .contacto-box a:hover { color: var(--terracota-profundo); text-decoration: underline; }
-
+    a { color: #111827; font-weight: 600; }
     .pie {
-      margin-top: 48px;
-      padding-top: 24px;
-      border-top: 1px solid var(--linea);
-      font-size: 0.875rem;
-      color: var(--tinta-tenue);
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid #e5e7eb;
+      font-size: 0.9rem;
+      color: #4b5563;
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 16px;
-      text-align: center;
+      gap: 12px;
     }
-
-    .pie a {
-      color: var(--terracota);
-      text-decoration: none;
-      font-weight: 600;
-      transition: color 0.2s var(--curva);
-    }
-
-    .pie a:hover { color: var(--terracota-profundo); text-decoration: underline; }
-
-    @media (max-width: 640px) {
-      body { padding: 24px 16px 48px; }
-      .contenedor { padding: 32px 24px; }
-      h1 { font-size: 1.5rem; }
-      h2 { font-size: 1.1rem; padding-left: 12px; }
-      .pie { flex-direction: column; }
-    }
-
-    @media print {
-      body { background: white; padding: 0; }
-      .contenedor { box-shadow: none; border: 1px solid #ddd; padding: 40px; max-width: none; }
-      .volver { display: none; }
-    }
+    .pie a { text-decoration: none; }
+    .pie a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
   <main class="contenedor">
-    <a href="index.html" class="volver">Volver al catálogo</a>
-
-    <header class="header-privacidad">
-      <div class="logo-privacidad">
-        <span class="brand-script">Daguerr</span>
-        <span class="brand-sub">MUEBLERIA</span>
-      </div>
-      <h1>Aviso de Privacidad</h1>
-      <p class="actualizacion">Última actualización: diciembre de 2026</p>
-    </header>
+    <a href="index.html" class="volver">&larr; Volver al catálogo</a>
+    <h1>Aviso de Privacidad</h1>
+    <p class="actualizacion">Última actualización: diciembre de 2026</p>
 
     <p>
       <strong>Mueblería Daguerr</strong>, ubicada en <strong>Carr. a Abasolo y Av. 2 #100, San Buenaventura,
