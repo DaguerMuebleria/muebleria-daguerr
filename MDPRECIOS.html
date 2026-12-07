@@ -11,12 +11,18 @@
       name="google-site-verification"
       content="QpEtGqhVy4j8vrfr504r205jVhasmnNbbDrQMiHrvis"
     />
-    <meta name="theme-color" content="#c2290a" />
+    <meta name="theme-color" content="#c2290a" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#12100e" media="(prefers-color-scheme: dark)" />
+    <meta name="application-name" content="Daguerr" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta
       name="apple-mobile-web-app-status-bar-style"
-      content="black-translucent"
+      content="default"
     />
     <meta name="apple-mobile-web-app-title" content="Daguerr" />
     <meta
@@ -1954,6 +1960,89 @@
       @media (max-width: 480px) { .wsp-campos { grid-template-columns: 1fr; } }
       #toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); background: var(--tinta); color: var(--crema); padding: 10px 18px; border-radius: 999px; font-size: 0.88rem; opacity: 0; pointer-events: none; transition: opacity 0.25s, transform 0.25s; z-index: 20000; max-width: 90vw; text-align: center; }
       #toast.visible { opacity: 1; transform: translate(-50%, 0); }
+
+      /* ===== Responsive total (telefono / tablet / PC) + app instalable ===== */
+      html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+      body { -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
+      button, a, label, select, input[type="checkbox"] { touch-action: manipulation; }
+      img { max-width: 100%; }
+
+      /* Zonas seguras (notch, barra de gestos, esquinas redondeadas) */
+      .header-contenedor { padding-top: env(safe-area-inset-top, 0px); padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+      .switch-modo-contenedor { top: calc(14px + env(safe-area-inset-top, 0px)); left: calc(24px + env(safe-area-inset-left, 0px)); }
+      @media (orientation: landscape) { .contenedor-catalogo { padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); } }
+      footer { padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
+      .btn-carrito-flotante { bottom: calc(30px + env(safe-area-inset-bottom, 0px)); left: calc(30px + env(safe-area-inset-left, 0px)); }
+      .btn-volver-arriba { bottom: calc(25px + env(safe-area-inset-bottom, 0px)); right: calc(25px + env(safe-area-inset-right, 0px)); }
+      #toast { bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+
+      /* Ventanas: altura real en moviles (la barra del navegador ya no las corta) */
+      .modal-detalle { height: 100vh; height: 100dvh; padding: max(12px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) max(12px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); overscroll-behavior: contain; }
+      .modal-contenido { max-height: 92vh; max-height: 92dvh; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+      .modal-imagen-grande { height: 100vh; height: 100dvh; }
+      .modal-imagen-grande img { max-height: min(90vh, 1200px); max-height: min(90dvh, 1200px); }
+
+      /* Tablet vertical */
+      @media (min-width: 600px) and (max-width: 899px) {
+        .contenedor-catalogo { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+        .carrusel-contenedor { height: 340px; }
+        .modal-contenido { max-width: 640px; margin: 0 auto; }
+      }
+      /* Tablet horizontal / laptop chica */
+      @media (min-width: 900px) and (max-width: 1199px) {
+        .contenedor-catalogo { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      }
+      /* Pantallas grandes */
+      @media (min-width: 1200px) {
+        .contenedor-catalogo { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: var(--max-width-container); margin-left: auto; margin-right: auto; }
+      }
+      @media (min-width: 1700px) {
+        .contenedor-catalogo { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      }
+
+      /* Telefono horizontal: poco alto */
+      @media (max-height: 520px) and (orientation: landscape) {
+        .carrusel-contenedor { height: 200px; }
+        .modal-contenido { max-height: 100dvh; border-radius: 12px; }
+        .modal-contenido:not(.modal-carrito):not(.modal-wsp) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); overflow: hidden; }
+        .modal-contenido:not(.modal-carrito):not(.modal-wsp) .carrusel-contenedor { height: 100%; min-height: 0; }
+        .modal-contenido:not(.modal-carrito):not(.modal-wsp) .cuerpo-modal { overflow-y: auto; max-height: 100dvh; }
+        .header-contenedor { position: static; }
+      }
+
+      /* Pantallas tactiles: botones comodos y sin zoom automatico al escribir */
+      @media (pointer: coarse) {
+        input, textarea, select { font-size: 16px !important; }
+        .btn-cerrar { width: 44px !important; height: 44px !important; }
+        .btn-filtro, .btn-subfiltro { min-height: 44px; }
+        .buscador-limpiar { width: 40px; height: 40px; }
+        .card-acciones button, .wsp-acciones .btn-enviar-wsp, .btn-copiar { min-height: 46px; }
+        .switch-modo { width: 52px; height: 30px; }
+        .switch-slider:before { height: 24px; width: 24px; }
+        input:checked + .switch-slider:before { transform: translateX(22px); }
+      }
+      @media (max-width: 768px) {
+        .switch-modo-contenedor { left: calc(12px + env(safe-area-inset-left, 0px)); top: calc(10px + env(safe-area-inset-top, 0px)); }
+        .btn-carrito-flotante { left: calc(20px + env(safe-area-inset-left, 0px)); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
+      }
+      @media (max-width: 480px) {
+        .modal-contenido { margin: 0; }
+        .btn-carrito-flotante { left: calc(16px + env(safe-area-inset-left, 0px)); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
+        .btn-volver-arriba { right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
+        .contenedor-catalogo { padding-left: max(10px, env(safe-area-inset-left, 0px)); padding-right: max(10px, env(safe-area-inset-right, 0px)); }
+        .switch-modo-contenedor { left: calc(12px + env(safe-area-inset-left, 0px)); top: calc(10px + env(safe-area-inset-top, 0px)); }
+      }
+
+      /* Boton "Instalar app" */
+      .btn-instalar { display: none; position: absolute; top: calc(10px + env(safe-area-inset-top, 0px)); right: calc(16px + env(safe-area-inset-right, 0px)); z-index: 1001; align-items: center; gap: 6px; border: 1px solid var(--terracota); background: transparent; color: var(--terracota); font: inherit; font-size: 0.8rem; font-weight: 600; padding: 7px 14px; min-height: 36px; border-radius: 999px; cursor: pointer; transition: background-color 0.2s, color 0.2s; }
+      .btn-instalar.visible { display: inline-flex; }
+      .btn-instalar:hover { background: var(--terracota); color: #fff; }
+      .btn-instalar svg { width: 15px; height: 15px; }
+      @media (max-width: 480px) { .btn-instalar { padding: 6px 10px; font-size: 0.75rem; } .btn-instalar .txt-largo { display: none; } }
+      .pasos-instalar { margin: 14px 0 0 1.2em; line-height: 1.7; font-size: 0.95rem; color: var(--tinta-suave); }
+      .pasos-instalar strong { color: var(--tinta); }
+      @media (display-mode: standalone) { .btn-instalar { display: none !important; } }
+      @media print { .btn-instalar, #toast { display: none !important; } }
     </style>
   </head>
   <body>
@@ -2006,6 +2095,11 @@
           <span class="switch-slider"></span>
         </label>
       </div>
+
+      <button type="button" class="btn-instalar" id="btnInstalar" aria-label="Instalar la app en este dispositivo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><polyline points="7 10 12 15 17 10"></polyline><path d="M5 21h14"></path></svg>
+        <span><span class="txt-largo">Instalar </span>app</span>
+      </button>
 
       <header>
         <div class="logo-header">
@@ -2398,7 +2492,22 @@
             <a id="wsp-enlace" class="btn-enviar-wsp" target="_blank" rel="noopener noreferrer" href="#">Abrir WhatsApp</a>
             <button type="button" class="btn-copiar" onclick="copiarMensajeWsp()">Copiar mensaje</button>
           </div>
-          <a id="wsp-app" class="wsp-app" href="#">¿Usas la app de WhatsApp para escritorio? Ábrela aquí</a>
+          <a id="wsp-app" class="wsp-app" href="#" target="_blank" rel="noopener noreferrer">¿Prefieres WhatsApp Web? Ábrelo aquí</a>
+        </div>
+      </div>
+    </div>
+    <div class="modal-detalle" id="modal-ios" onclick="if (event.target === this) cerrarInstalarIOS()">
+      <div class="modal-contenido modal-wsp" role="dialog" aria-modal="true" aria-labelledby="ios-titulo">
+        <button class="btn-cerrar" onclick="cerrarInstalarIOS()" aria-label="Cerrar">&times;</button>
+        <div class="cuerpo-modal">
+          <h2 id="ios-titulo">Instalar en tu iPhone / iPad</h2>
+          <p class="descripcion">Así tendrás el catálogo como una app en tu pantalla de inicio:</p>
+          <ol class="pasos-instalar">
+            <li>Abre esta página en <strong>Safari</strong>.</li>
+            <li>Toca el botón <strong>Compartir</strong> (el cuadro con la flecha hacia arriba).</li>
+            <li>Elige <strong>Agregar a pantalla de inicio</strong>.</li>
+            <li>Toca <strong>Agregar</strong>.</li>
+          </ol>
         </div>
       </div>
     </div>
@@ -2474,7 +2583,12 @@
       let terminoBusqueda = "";
       let carrito = [];
 
-      const esMovil = () => /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent);
+      // iPadOS se presenta como Mac: se distingue por tener pantalla tactil
+      const esIPadOS = () => navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+      const esIOS = () => /iPhone|iPad|iPod/i.test(navigator.userAgent) || esIPadOS();
+      const esMovil = () => /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent) || esIPadOS();
+      const esStandalone = () =>
+        window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
       let wspItems = [];
 
       function mostrarToast(texto) {
@@ -2520,33 +2634,120 @@
         return m + "Precios sujetos a cambio sin previo aviso. Cotización válida por 15 días.\n¡Gracias por su preferencia!\nwww.muebleriadaguerr.com";
       }
 
-      function actualizarEnlaceWsp() {
+      // Direcciones de WhatsApp segun el dispositivo:
+      //  app  -> whatsapp://  abre la app instalada (escritorio, y app instalada en Android/iOS)
+      //  movil-> wa.me        enlace universal: abre la app en Android/iOS desde el navegador
+      //  web  -> WhatsApp Web (respaldo en PC)
+      function datosWsp() {
         const tel = document.getElementById("wsp-tel").value.trim();
         const num = numeroWsp(tel);
+        const texto = document.getElementById("wsp-mensaje").value.trim();
+        const enc = encodeURIComponent(texto);
+        // En PC el enlace a la app es mas corto que en celular
+        const largo = enc.length > (esMovil() ? 6000 : 1800);
+        const q = largo ? "" : "text=" + enc;
+        const qWeb = enc.length > 6000 ? "" : "text=" + enc;
+        const juntar = (...a) => a.filter(Boolean).join("&");
+        const p = num ? "phone=" + num : "";
+        return {
+          tel, num, texto, largo,
+          urls: {
+            app: "whatsapp://send?" + juntar(p, q),
+            movil: "https://wa.me/" + (num || "") + (q ? "?" + q : ""),
+            web: "https://web.whatsapp.com/send?" + juntar(p, qWeb),
+          },
+        };
+      }
+
+      function actualizarEnlaceWsp() {
+        const d = datosWsp();
         const aviso = document.getElementById("wsp-aviso");
         const a = document.getElementById("wsp-enlace");
-        const app = document.getElementById("wsp-app");
-        const texto = document.getElementById("wsp-mensaje").value.trim();
-        if (tel && !num) {
+        const web = document.getElementById("wsp-app");
+        if (d.tel && !d.num) {
           aviso.textContent = "Número no válido. Escribe 10 dígitos (lada + número).";
           aviso.classList.add("error");
           a.classList.add("deshabilitado");
           a.removeAttribute("href");
-          app.removeAttribute("href");
+          web.removeAttribute("href");
           return;
         }
         aviso.classList.remove("error");
         a.classList.remove("deshabilitado");
-        const largo = encodeURIComponent(texto).length > 6000;
-        aviso.textContent = largo
-          ? "El mensaje es muy largo para el enlace: se abrirá el chat y el texto se copiará para que lo pegues."
-          : num ? "Se enviará al +" + num + "." : "Sin número, WhatsApp te deja elegir el chat.";
-        a.dataset.largo = largo ? "1" : "";
-        const q = largo ? "" : "text=" + encodeURIComponent(texto);
-        a.href = esMovil()
-          ? "https://wa.me/" + (num || "") + (q ? "?" + q : "")
-          : "https://web.whatsapp.com/send?" + (num ? "phone=" + num + "&" : "") + q;
-        app.href = "whatsapp://send?" + (num ? "phone=" + num + "&" : "") + q;
+        aviso.textContent = d.largo
+          ? "El mensaje es largo: se abrirá el chat y el texto se copiará para que lo pegues."
+          : d.num ? "Se enviará al +" + d.num + "." : "Sin número, WhatsApp te deja elegir el chat.";
+        a.dataset.largo = d.largo ? "1" : "";
+        // El href solo es respaldo (clic derecho, sin JavaScript); el clic lo maneja abrirWhatsApp()
+        a.href = esMovil() ? d.urls.movil : d.urls.web;
+        web.href = d.urls.web;
+      }
+
+      // Intenta abrir una app por su esquema (whatsapp://). Si en ~1.8 s la pagina no
+      // perdio el foco, la app no respondio y se ejecuta el respaldo.
+      function intentarEsquema(url, respaldo, ms, usarIframe) {
+        let ok = false, t = null, f = null;
+        const limpiar = () => {
+          clearTimeout(t);
+          window.removeEventListener("blur", hecho);
+          window.removeEventListener("pagehide", hecho);
+          document.removeEventListener("visibilitychange", visible);
+          if (f) f.remove();
+        };
+        function hecho() { ok = true; limpiar(); }
+        function visible() { if (document.hidden) hecho(); }
+        window.addEventListener("blur", hecho);
+        window.addEventListener("pagehide", hecho);
+        document.addEventListener("visibilitychange", visible);
+        if (usarIframe) {
+          // En PC un iframe evita el aviso de error de Safari si WhatsApp no esta instalado
+          f = document.createElement("iframe");
+          f.style.display = "none";
+          f.src = url;
+          document.body.appendChild(f);
+        } else {
+          window.location.href = url;
+        }
+        t = setTimeout(() => {
+          const abierto = ok;
+          limpiar();
+          if (!abierto) respaldo();
+        }, ms);
+      }
+
+      function abrirEnPestana(url) {
+        const w = window.open(url, "_blank", "noopener");
+        if (!w) window.location.href = url;
+      }
+
+      function abrirWhatsApp() {
+        const d = datosWsp();
+        const aviso = document.getElementById("wsp-aviso");
+        if (d.largo) copiarMensajeWsp();
+
+        if (esMovil() && !esStandalone()) {
+          // Android / iPhone / iPad en el navegador: el enlace universal abre la app instalada
+          abrirEnPestana(d.urls.movil);
+          return;
+        }
+        if (esMovil()) {
+          // App instalada (PWA) en Android / iOS: se llama directo a la app de WhatsApp
+          intentarEsquema(d.urls.app, () => abrirEnPestana(d.urls.movil), 1500, false);
+          return;
+        }
+        // PC: app de WhatsApp de escritorio; si no esta instalada, WhatsApp Web
+        intentarEsquema(d.urls.app, () => {
+          const w = window.open(d.urls.web, "_blank", "noopener");
+          if (!w) {
+            aviso.textContent = "No se pudo abrir la app automáticamente. ";
+            const l = document.createElement("a");
+            l.href = d.urls.web;
+            l.target = "_blank";
+            l.rel = "noopener noreferrer";
+            l.textContent = "Abrir WhatsApp Web";
+            aviso.appendChild(l);
+          }
+        }, 1800, true);
       }
 
       async function copiarMensajeWsp() {
@@ -2606,9 +2807,10 @@
           actualizarEnlaceWsp();
         });
         a.addEventListener("click", (e) => {
-          if (a.classList.contains("deshabilitado")) return e.preventDefault();
+          e.preventDefault();
+          if (a.classList.contains("deshabilitado")) return;
           actualizarEnlaceWsp();
-          if (a.dataset.largo) copiarMensajeWsp();
+          abrirWhatsApp();
         });
       });
 
@@ -3118,6 +3320,69 @@
         }
         inicializarProductos();
       });
+    </script>
+    <script>
+      // ===== App instalable (PWA) =====
+      let eventoInstalar = null;
+      function actualizarBotonInstalar() {
+        const b = document.getElementById("btnInstalar");
+        if (!b) return;
+        const mostrar = !esStandalone() && (eventoInstalar || esIOS());
+        b.classList.toggle("visible", !!mostrar);
+      }
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        eventoInstalar = e;
+        actualizarBotonInstalar();
+      });
+      window.addEventListener("appinstalled", () => {
+        eventoInstalar = null;
+        actualizarBotonInstalar();
+        mostrarToast("App instalada");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && document.getElementById("modal-ios").classList.contains("activo")) cerrarInstalarIOS();
+      });
+      function cerrarInstalarIOS() {
+        document.getElementById("modal-ios").classList.remove("activo");
+        if (!document.querySelector(".modal-detalle.activo")) document.body.style.overflow = "";
+      }
+      async function instalarApp() {
+        if (eventoInstalar) {
+          eventoInstalar.prompt();
+          await eventoInstalar.userChoice.catch(() => {});
+          eventoInstalar = null;
+          actualizarBotonInstalar();
+        } else if (esIOS()) {
+          document.getElementById("modal-ios").classList.add("activo");
+          document.body.style.overflow = "hidden";
+        }
+      }
+      document.addEventListener("DOMContentLoaded", () => {
+        document.getElementById("btnInstalar").addEventListener("click", instalarApp);
+        actualizarBotonInstalar();
+      });
+
+      // Aviso cuando se pierde / regresa la conexion
+      window.addEventListener("offline", () => mostrarToast("Sin conexión: se muestran los últimos precios guardados"));
+      window.addEventListener("online", () => mostrarToast("Conexión restablecida"));
+
+      // Service worker (solo funciona con https:// o localhost)
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("sw.js").then((reg) => {
+            reg.addEventListener("updatefound", () => {
+              const nuevo = reg.installing;
+              if (!nuevo) return;
+              nuevo.addEventListener("statechange", () => {
+                if (nuevo.state === "installed" && navigator.serviceWorker.controller) {
+                  mostrarToast("Nueva versión lista: cierra y vuelve a abrir la app");
+                }
+              });
+            });
+          }).catch((err) => console.warn("No se pudo registrar el service worker:", err));
+        });
+      }
     </script>
   </body>
 </html>
