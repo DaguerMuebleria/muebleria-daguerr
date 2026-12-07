@@ -1162,8 +1162,8 @@
 
       .btn-carrito-flotante {
         position: fixed;
-        bottom: 30px;
-        left: 30px;
+        bottom: calc(30px + env(safe-area-inset-bottom, 0px));
+        left: calc(30px + env(safe-area-inset-left, 0px));
         width: 56px;
         height: 56px;
         border-radius: 50%;
@@ -1777,8 +1777,9 @@
         .btn-carrito-flotante {
           width: 48px;
           height: 48px;
-          bottom: 20px;
-          left: 20px;
+          /* más arriba para no quedar tapado por la barra/botones del celular */
+          bottom: calc(90px + env(safe-area-inset-bottom, 0px));
+          left: calc(20px + env(safe-area-inset-left, 0px));
         }
         .btn-carrito-flotante svg {
           width: 20px;
